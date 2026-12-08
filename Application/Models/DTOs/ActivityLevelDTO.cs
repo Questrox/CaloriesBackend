@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
 
-namespace Application.Models
+namespace Application.Models.DTOs
 {
     public class ActivityLevelDTO
     {

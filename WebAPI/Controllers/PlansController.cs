@@ -1,4 +1,4 @@
-﻿using Application.DTOs;
+﻿using Application.Models.DTOs;
 using Application.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;

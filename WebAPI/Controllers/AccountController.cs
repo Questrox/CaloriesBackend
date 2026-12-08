@@ -8,7 +8,7 @@ using System.Data;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
-using WebAPI.Models;
+using Application.Models;
 
 namespace WebAPI.Controllers
 {

@@ -1,4 +1,4 @@
-﻿using Application.DTOs;
+﻿using Application.Models.DTOs;
 using Domain.Interfaces;
 
 namespace Application.Services;
@@ -19,7 +19,7 @@ public class UserService
     /// </summary>
     /// <param name="id">Идентификатор пользователя</param>
     /// <returns>Пользователь или null, если не найден</returns>
-    public async Task<UserDTO> GetUserByIdAsync(string id)
+    public async Task<UserDTO?> GetUserByIdAsync(string id)
     {
         var user = await _userRepository.GetUserByIdAsync(id);
         if (user == null)

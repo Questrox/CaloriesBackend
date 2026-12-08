@@ -1,11 +1,11 @@
 ﻿using Domain.Entities;
 
-namespace Application.Models
+namespace Application.Models.DTOs
 {
-    public class GenderDTO
+    public class WeightGoalDTO
     {
-        public GenderDTO() { }
-        public GenderDTO(Gender g)
+        public WeightGoalDTO() { }
+        public WeightGoalDTO(WeightGoal g)
         {
             Id = g.Id;
             Name = g.Name;

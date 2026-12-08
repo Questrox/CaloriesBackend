@@ -1,7 +1,6 @@
-﻿using Application.Models;
-using Domain.Entities;
+﻿using Domain.Entities;
 
-namespace Application.DTOs
+namespace Application.Models.DTOs
 {
     public class UserDTO
     {

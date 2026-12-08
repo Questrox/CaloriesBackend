@@ -1,4 +1,4 @@
-﻿namespace WebAPI.Models
+﻿namespace Application.Models
 {
     public class RegisterModel
     {
