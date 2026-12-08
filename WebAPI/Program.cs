@@ -66,6 +66,9 @@ builder.Services.AddScoped<MealPlanService>();
 builder.Services.AddScoped<IWaterEntryRepository, WaterEntryRepository>();
 builder.Services.AddScoped<WaterEntryService>();
 
+builder.Services.AddScoped<IDictionariesRepository, DictionariesRepository>();
+builder.Services.AddScoped<DictionariesService>();
+
 builder.Services.AddControllers(); //Регистрирует контроллеры: приложение будет обрабатывать http-запросы через контроллеры
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer(); //Сканирует контроллеры и их маршруты для генерации OpenAPI-спецификации (aka Swagger).
