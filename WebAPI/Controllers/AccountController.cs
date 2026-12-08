@@ -9,6 +9,8 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Application.Models;
+using Application.Models.DTOs;
+using Application.Services;
 
 namespace WebAPI.Controllers
 {
@@ -18,7 +20,7 @@ namespace WebAPI.Controllers
     [Route("api/[controller]")]
     [ApiController]
     public class AccountController(UserManager<User> _userManager, SignInManager<User> _signInManager,
-        IConfiguration _configuration, ILogger<AccountController> _logger) : ControllerBase
+        IConfiguration _configuration, ILogger<AccountController> _logger, UserService _userService) : ControllerBase
     {
         /// <summary>
         /// Метод регистрации. Пытается создать пользователя на основе модели
@@ -135,6 +137,24 @@ namespace WebAPI.Controllers
             );
 
             return new JwtSecurityTokenHandler().WriteToken(token);
+        }
+        [Authorize]
+        [HttpPut("[action]")]
+        public async Task<ActionResult<UserDTO>> UpdateCaloriesGoal([FromBody] UpdateCalorieProfileDTO dto)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+
+            _logger.LogInformation($"Пользователь {userId} перерасчитывает норму калорий");
+
+            var result = await _userService.UpdateCalorieProfileAsync(userId, dto);
+
+            if (result == null)
+                return NotFound();
+
+            return Ok(result);
         }
     }
 }

@@ -24,5 +24,19 @@ namespace Infrastructure.Repositories
         {
             return await _db.WeightGoals.ToListAsync();
         }
+        public async Task<ActivityLevel?> GetActivityLevelByIdAsync(int id)
+        {
+            return await _db.ActivityLevels.FirstOrDefaultAsync(a => a.Id == id);
+        }
+
+        public async Task<Gender?> GetGenderByIdAsync(int id)
+        {
+            return await _db.Genders.FirstOrDefaultAsync(g => g.Id == id);
+        }
+
+        public async Task<WeightGoal?> GetWeightGoalByIdAsync(int id)
+        {
+            return await _db.WeightGoals.FirstOrDefaultAsync(w => w.Id == id);
+        }
     }
 }

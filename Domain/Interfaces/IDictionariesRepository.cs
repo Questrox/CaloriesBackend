@@ -12,5 +12,8 @@ namespace Domain.Interfaces
         Task<IEnumerable<Gender>> GetGendersAsync();
         Task<IEnumerable<ActivityLevel>> GetActivityLevelsAsync();
         Task<IEnumerable<WeightGoal>> GetWeightGoalsAsync();
+        Task<ActivityLevel?> GetActivityLevelByIdAsync(int id);
+        Task<Gender?> GetGenderByIdAsync(int id);
+        Task<WeightGoal?> GetWeightGoalByIdAsync(int id);
     }
 }
