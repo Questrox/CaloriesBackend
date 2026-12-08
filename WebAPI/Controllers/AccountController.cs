@@ -156,5 +156,23 @@ namespace WebAPI.Controllers
 
             return Ok(result);
         }
+        [Authorize]
+        [HttpGet("[action]")]
+        public async Task<ActionResult<UserDTO>> GetCurrentUser()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+
+            _logger.LogInformation($"Пользователь {userId} получает информацию о текущем пользователе");
+
+            var result = await _userService.GetCurrentUserAsync(userId);
+
+            if (result == null)
+                return NotFound();
+
+            return Ok(result);
+        }
     }
 }

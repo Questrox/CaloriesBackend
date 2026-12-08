@@ -147,4 +147,10 @@ public class UserService
 
         return age;
     }
+    public async Task<UserDTO?> GetCurrentUserAsync(string userId)
+    {
+        var result = await _userRepository.GetUserByIdAsync(userId);
+
+        return new UserDTO(result);
+    }
 }
