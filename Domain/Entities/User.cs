@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Identity;
 using System.Text.Json.Serialization;
 
@@ -25,6 +19,17 @@ namespace Domain.Entities
 
         public int? MealPlanId { get; set; }
         public virtual MealPlan? MealPlan { get; set; }
+        [Column(TypeName = "date")]
+        public DateTime? BirthDate { get; set; }
+        public int? Height { get; set; } // Рост в см
+        public decimal? Weight { get; set; } // Вес в кг
+        public int? WeightGoalId { get; set; }
+        public WeightGoal? WeightGoal { get; set; } // Похудение, поддержание, набор массы
+        public int? ActivityLevelId { get; set; }
+        public ActivityLevel? ActivityLevel { get; set; }
+        public int? GenderId { get; set; }
+        public Gender? Gender { get; set; }
+        public int? CalorieGoal { get; set; } // Примерная норма калорий
 
         [JsonIgnore]
         public virtual ICollection<Food> Food { get; set; }

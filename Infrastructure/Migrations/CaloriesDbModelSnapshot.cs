@@ -22,6 +22,58 @@ namespace Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Domain.Entities.ActivityLevel", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("Coefficient")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ActivityLevels");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Coefficient = 1.2,
+                            Name = "Сидячий образ жизни"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Coefficient = 1.375,
+                            Name = "Лёгкая активность"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Coefficient = 1.55,
+                            Name = "Умеренная активность"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Coefficient = 1.7250000000000001,
+                            Name = "Высокая активность"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Coefficient = 1.8999999999999999,
+                            Name = "Очень высокая активность"
+                        });
+                });
+
             modelBuilder.Entity("Domain.Entities.Food", b =>
                 {
                     b.Property<int>("Id")
@@ -92,6 +144,35 @@ namespace Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("FoodEntries");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Gender", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Genders");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Мужской"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Женский"
+                        });
                 });
 
             modelBuilder.Entity("Domain.Entities.MealPlan", b =>
@@ -220,6 +301,15 @@ namespace Infrastructure.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<int?>("ActivityLevelId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("BirthDate")
+                        .HasColumnType("date");
+
+                    b.Property<int?>("CalorieGoal")
+                        .HasColumnType("int");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
@@ -234,6 +324,12 @@ namespace Infrastructure.Migrations
                     b.Property<string>("FullName")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("GenderId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Height")
+                        .HasColumnType("int");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
@@ -274,7 +370,17 @@ namespace Infrastructure.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<decimal?>("Weight")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("WeightGoalId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("ActivityLevelId");
+
+                    b.HasIndex("GenderId");
 
                     b.HasIndex("MealPlanId");
 
@@ -285,6 +391,8 @@ namespace Infrastructure.Migrations
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.HasIndex("WeightGoalId");
 
                     b.ToTable("AspNetUsers", (string)null);
                 });
@@ -312,6 +420,40 @@ namespace Infrastructure.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("WaterEntries");
+                });
+
+            modelBuilder.Entity("Domain.Entities.WeightGoal", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("WeightGoals");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Похудение"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Поддержание веса"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Набор массы"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -497,12 +639,33 @@ namespace Infrastructure.Migrations
 
             modelBuilder.Entity("Domain.Entities.User", b =>
                 {
+                    b.HasOne("Domain.Entities.ActivityLevel", "ActivityLevel")
+                        .WithMany("Users")
+                        .HasForeignKey("ActivityLevelId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Domain.Entities.Gender", "Gender")
+                        .WithMany("Users")
+                        .HasForeignKey("GenderId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
                     b.HasOne("Domain.Entities.MealPlan", "MealPlan")
                         .WithMany("User")
                         .HasForeignKey("MealPlanId")
                         .OnDelete(DeleteBehavior.SetNull);
 
+                    b.HasOne("Domain.Entities.WeightGoal", "WeightGoal")
+                        .WithMany("Users")
+                        .HasForeignKey("WeightGoalId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("ActivityLevel");
+
+                    b.Navigation("Gender");
+
                     b.Navigation("MealPlan");
+
+                    b.Navigation("WeightGoal");
                 });
 
             modelBuilder.Entity("Domain.Entities.WaterEntry", b =>
@@ -567,9 +730,19 @@ namespace Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Domain.Entities.ActivityLevel", b =>
+                {
+                    b.Navigation("Users");
+                });
+
             modelBuilder.Entity("Domain.Entities.Food", b =>
                 {
                     b.Navigation("FoodEntry");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Gender", b =>
+                {
+                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("Domain.Entities.MealPlan", b =>
@@ -591,6 +764,11 @@ namespace Infrastructure.Migrations
                     b.Navigation("FoodEntry");
 
                     b.Navigation("WaterEntry");
+                });
+
+            modelBuilder.Entity("Domain.Entities.WeightGoal", b =>
+                {
+                    b.Navigation("Users");
                 });
 #pragma warning restore 612, 618
         }
