@@ -74,7 +74,7 @@ namespace WebAPI.Controllers
         [HttpDelete("[action]/{id}")]
         public async Task<IActionResult> DeleteWaterEntry(int id)
         {
-            await _waterEntryService.DeleteFoodEntryAsync(id);
+            await _waterEntryService.DeleteWaterEntryAsync(id);
             return NoContent();
         }
     }

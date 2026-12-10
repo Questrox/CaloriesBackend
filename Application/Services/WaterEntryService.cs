@@ -28,7 +28,7 @@ public class WaterEntryService
         await _WERepository.AddWaterEntryAsync(newWE);
         return new WaterEntryDTO(newWE);
     }
-    public async Task DeleteFoodEntryAsync(int id)
+    public async Task DeleteWaterEntryAsync(int id)
     {
         await _WERepository.DeleteWaterEntryAsync(id);
     }
